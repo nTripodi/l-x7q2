@@ -1229,8 +1229,8 @@
 
     <section class="gate" id="gate">
       <div class="panel" id="step1">
-        <h1 id="hello">T'as hâte, hein ?</h1>
-        <p>Entre le code (aka notre date d'anniversaire) pour ouvrir ton calendrier</p>
+        <h1 id="hello">ヾ(＠⌒ー⌒＠)ノ</h1>
+        <p>Tu connais déjà le code ! Entre le maintenant, sale poule</p>
         <input id="code" inputmode="numeric" autocomplete="off" aria-label="Code d’accès" maxlength="8" />
         <p class="msg" id="msg" role="alert"></p>
         <button class="btn" id="go">Valider</button>
@@ -1307,7 +1307,7 @@
       const ADMIN_CODE = "1603"; // ton code : ouvre toutes les cases pour tester
       const INTRO = [
         // texte d’introduction (un paragraphe par ligne)
-        "Chaque jour à minuit (j'trouve ça mieux que 7h ça fait plus officiel), la case du jour se débloquera pour te montrer une de mes musiques préférées / du moment, suivie du lore (s'il y en a) ou du pourquoi je l’ai choisie / pourquoi je l’aime bien",
+        "Chaque jour à minuit, la case du jour se débloquera pour te montrer une de mes musiques préférées / du moment du pourquoi je l’ai choisie / pourquoi je l’aime bien",
       ];
       const FINAL =
         "Merci ma petite Lila d’être une superbe copine, j’espère que t’auras trop aimé ce petit calendrier, voici si tu le veux bien des indices pour l’easter egg, je te laisse y mettre tout ton coeur."; // message du 25
@@ -1317,6 +1317,9 @@
         "Bien le bonjour Lila !",
         "Bon réveil à toi Lila !",
         "Bien dormi très chère ?",
+        "Bien réveillée mon p'tit coeur ?",
+        "Bon matin Lilachou !",
+        "Comment va mon petit coeur ?",
       ];
       const TEASER = [
         // affiché AVANT le 1er décembre (rien ne trahit la surprise)
@@ -1344,14 +1347,17 @@
 Aujourd’hui, ce sera des musiques de Neon Genesis Evangelion (mais tout le monde raccourcit en juste Evangelion, qui est unn anime méga connu, un pilier dans son domaine), dont l’opening rien que sur YouTube a +145M de vues, et qui est l’un des openings les PLUS connus. Un anime que j’adore perso, et comme je te disais je ne vais pas mettre qu’une musique cette fois-ci, j’y mets aussi une musique d’un des films et l’ending de l’anime.
 Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort quand c'est un animé et un bon animé qui plus est; un peu comme avec FMAB. La masterclass c'est de regarder l'animé ou le film, et avoir une de ces musiques qui commencent en plein "milieu" au lieu de l'habituel générique tu vois`,
         // Jour 4 · What You Know
-        4: `Jpense y'en a plein comme celle-ci j'lai pompe d'un random réel ou quoi où jsuis en mode ehhhh pas mal en vraaaaiiiii into je kiffe grave, celle-ci en est probablement le parfait exemple ! Faudra pas s'attendre à des background story de fou sur les zikmu, désolé si ce n'est pas aussi croustillant que tu le voudrais...`,
+        4: `Jpense y'en a plein comme celle-ci j'lai pompe d'un random réel ou quoi où jsuis en mode ehhhh pas mal en vraaaaiiiii into je kiffe grave, celle-ci en est probablement le parfait exemple ! 
+        Faudra pas s'attendre à des background story de fou sur les zikmu, désolé si ce n'est pas aussi croustillant que tu le voudrais...`,
         // Jour 5 · Stay Alive
-        5: `Cette musique qui est imo la plus écoutable (et une que j'adore) sans connaître Re:Zero doit être appréciée accompagnée de son oeuvre et de son contexte, mais je pense que même sans ça tu peux ptêtre déjà imaginer le genre de vibe et dans quel genre de contexte, surtout dernière saison c'est juste wow, pas les mots. Y'a pas mal de trucs dans ma playlist où j'adore (je me répète énormément) grâce au contexte ça ok, mais que j'écouterais pas en boucle : c'est le cas ici, ça "joue trop sur les émotions" (on se comprend) et c'est pas écoutable en full replay`,
+        5: `Cette musique qui est imo la plus écoutable (et une que j'adore) sans connaître Re:Zero doit être appréciée accompagnée de son oeuvre et de son contexte, mais je pense que même sans ça tu peux ptêtre déjà imaginer le genre de vibe et dans quel genre de contexte, surtout dernière saison c'est juste wow, pas les mots. 
+        Y'a pas mal de trucs dans ma playlist où j'adore (je me répète énormément) grâce au contexte ça ok, mais que j'écouterais pas en boucle : c'est le cas ici, ça "joue trop sur les émotions" (on se comprend) et c'est pas écoutable en full replay`,
         // Jour 6 · Re:Re
-        6: `Tu la connais très bien, tu sais très bien que c'est dans mon all time favorite, on l'a écoutée ensemble, maintenant apprécie là seule, et repense à ce superbe animé qu'est Erased (érazed ou irayzd, qui sait). Quand on repense à ce que lie la musique c'est trop une masterclass. Une bonne musique pour un animé trop cool ça fait une musique trop cool. Y'a pas de science exacte mais je remarque que des trucs parfois mid en regardant un truc je trouve ça legit 9/10. Ici c'est déjà un opening de zinzin et l'animé est cool, juste quel poulet...`,
+        6: `Tu la connais très bien, tu sais très bien que c'est dans mon all time favorite, on l'a écoutée ensemble, maintenant apprécie-la seule, et repense à ce superbe animé qu'est Erased (érazed ou irayzd, qui sait). 
+        Quand on repense à ce que lie la musique c'est trop une masterclass. Une bonne musique pour un animé trop cool ça fait une musique trop cool. Y'a pas de science exacte mais je remarque que des trucs parfois mid en regardant un truc je trouve ça legit 9/10. Ici c'est déjà un opening de zinzin et l'animé est cool, juste quel poulet...`,
         // Jour 7 · Artiste du jour : Eve · Last Dance, Dramaturgy
         7: `Cet ou cette artiste (idk) a fait 2 openings méga connus mais y’en a un que j’ai trop entendu et l’autre j’aime toujours bien, donc voici 2 que j’kiffe pas mal de lui.
-        Le premier idk d'où ça vient et l'autre c'est l'un des openings connus.`,
+        Le premier je sais pas d'où ça vient (probablement de Spotify Looool) et l'autre c'est l'un des openings connus.`,
         // Jour 8 · (vide)
         8: ``,
         // Jour 9 · Aoi, Koi, Daidaiiro no Hi
@@ -2059,7 +2065,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         };
 
         let h =
-          '<div class="page"><p class="n">' + n + " décembre" + (multi ? " · " + l.length + " pépites" : "") + "</p>";
+          '<div class="page"><p class="n">' + n + " décembre</p>";
         if (!l.length && !d.theme) {
           h += '<h1>Bientôt</h1><p class="empty">Cette case n’est pas encore remplie.</p>';
         } else {
