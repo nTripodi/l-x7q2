@@ -635,7 +635,6 @@
         inset: 0;
         z-index: 7;
         display: grid;
-        place-items: center;
         padding: 24px;
         text-align: center;
         overflow: auto;
@@ -644,6 +643,34 @@
       }
       .pbox {
         max-width: 520px;
+        margin: auto;
+      }
+      .pbox .desc {
+        text-align: left;
+        font-size: 0.98rem;
+        margin: 0 0 1.4em;
+      }
+      .pbox .desc p {
+        color: inherit;
+        margin: 0.7em 0;
+      }
+      .ptracks {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 0.6em;
+      }
+      .ptracks .btn {
+        margin-top: 0;
+      }
+      .ptracks small {
+        display: block;
+        margin-top: 0.35em;
+        color: var(--muted);
+      }
+      .ptracks small.pw {
+        font-style: italic;
       }
       .pbox .ph {
         width: 96px;
@@ -1293,9 +1320,9 @@
       <div class="pbox">
         <div class="ph" id="pHeart" aria-hidden="true"></div>
         <h1>Joyeux 8 mois Lila chérie</h1>
+        <div class="desc" id="pDesc" hidden></div>
         <p>Et voilà le vrai son du jour 14.</p>
-        <a class="btn" id="real" target="_blank" rel="noopener" href="#">Voir le vrai son</a>
-        <br />
+        <div class="ptracks" id="pTracks"></div>
         <button class="ghost" id="pclose">Fermer</button>
       </div>
     </div>
@@ -1314,12 +1341,15 @@
       const HELLO_FIRST = "T'as hâte, hein ?"; // 1re ouverture : c'est le tout premier message qu'elle voit
       const HELLO = [
         // ensuite, un de ceux-ci au hasard à chaque ouverture (jamais le même deux fois de suite)
-        "Bien le bonjour Lila !",
-        "Bon réveil à toi Lila !",
+        "Bien le bonjour mon chat !",
+        "Bon réveil à toi mon coeur !",
         "Bien dormi très chère ?",
         "Bien réveillée mon p'tit coeur ?",
         "Bon matin Lilachou !",
         "Comment va mon petit coeur ?",
+        "Comment va ma super femme ?",
+        "Lilaaaa!!!",
+        "MON CHAAAAT!!",
       ];
       const TEASER = [
         // affiché AVANT le 1er décembre (rien ne trahit la surprise)
@@ -1362,8 +1392,11 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         // Jour 7 · Artiste du jour : Eve · Last Dance, Dramaturgy
         7: `Cet ou cette artiste (idk) a fait 2 openings méga connus mais y’en a un que j’ai trop entendu et l’autre j’aime toujours bien, donc voici 2 que j’kiffe pas mal de lui.
         Le premier je sais pas d'où ça vient (probablement de Spotify Looool) et l'autre c'est l'un des openings connus.`,
-        // Jour 8 · (vide)
-        8: ``,
+        // Jour 8 · Musiques chill · Fish in the Pool, Near My Heart, Needs
+        8: `Aujourd'hui c'est quelques musiques chill par ci par là, journée pas très inspiré bouche trou mais pourquoi pas au final 
+        La première elle m'a déjà rendu calme maintes et maintes fois dans des situations où moi-même j'me dis que si je l'écoutais pas à ce moment là, je me serais fait mal à taper comme un zigoto tsais
+        La deuxième c'est un peu la même que la première en vrai, juste tout sympo quoi 🤧
+        La troisième, en vrai elle a un rythme qui est si chill que ça donne pas envie de rager, idk, c'est pas forcément "chill" en soi maaaaais idk putain arrête de m'harceler j'ai pas de justification.`,
         // Jour 9 · Aoi, Koi, Daidaiiro no Hi
         9: `Bien plus niche que le reste (pas non plus underground inconnu au bataillon), toujours de la musique full jap comme un gros kikou #nounours #freehugs mais j'aime beaucoup le son y'a pas grand chose d'autre à dire babenks 😅🤙🤙`,
         // Jour 10 · Kanye West · Everything I Am, Homecoming, Can’t Tell Me Nothing, I Wonder, Touch the Sky, Bound 2
@@ -1372,18 +1405,27 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         11: `T'en as eu blindé hier, t'as cru être gâtée aujourd'hui ? T'aurais pu ne rien avoir, ingrate ! J'aurais dû t'offrir un pile ou face chaque jour pour une clémentine ou un bout de charbon ! Et toc ! Plus sérieusement, j'aime bien la vibe la musique est efficace et si on est honnête un peu bouche trou comme quelques musiques dans ce calendrier vu que j'aime trop spam les mêmes en boucle quand j'ouvre Spotify`,
         // Jour 12 · (vide)
         12: ``,
-        // Jour 13 · (vide)
-        13: ``,
-        // Jour 14 · Titre à compléter
-        14: ``,
+        // Jour 13 · Steve Lacy · Bad Habit, Some
+        13: `Toujours dans le peu original, méga connu à raison, j'aime beaucoup, efficace et sympa franchement.
+        J'mets mes deux préf, pour plein de trucs que j'ai listés dans le calendrier j'mets 2-3 sons mais j'ai assez souvent d'autres juste elles ont pas ce juice en fait, elles méritent pas le calendrier`,
+        // Jour 14 · TV Girl · Loving Machine, Louise + 2 bonus : Harvey (Her's), Something About You (Eyedress, Dent May)
+        // (cette description est cachée tant que le Pédantix n'est pas fini : elle s'affiche ensuite dans le message des 8 mois et sur la page)
+        14: `Aujourd'hui est un jour spécial. Nos fabuleux 8 mois ! J'espère que t'auras aimé le p'tit bait, je voulais "marquer le coup", c'est méga compliqué de faire un pédantix faire 50 trucs compliqués lol. J'ai fait des indices trop simples, mais le but c'était de te surprendre, j'espère que ça aura marché !
+        Au niveau des musiques, pas original je l'admets, mais TV Girl c'est efficace, je pense que t'aimes bien aussi donc... Puis, les instrus sont trop mémorables aussi...
+        Alors, je tiens à te dire que j'ai déjà pensé à comment ma vie serait avec toi en écoutant ces musiques (avant qu'on soit ensemble, donc), je les ai pas spam donc l'affect est pas tant imprégné dans les musiques, mais au moins tu le sais :) ! J'en ai mis 2 bonus que j'aime beaucoup qui viennent pas de TV Girl mais c'est legit same vibe donc BOOM bon anniversaire ma Lila et enjoy!! 
+        Je t'aime de tout mon coeur ma Lila chérieeee 😽😽🫶🫶`,
         // Jour 15 · (vide)
         15: ``,
-        // Jour 16 · (vide)
-        16: ``,
+        // Jour 16 · Persona 3 · When The Moon's Reaching Out Stars, Memories of You, Changing Seasons, Color Your Night, Full Moon Full Life
+        16: `Persona c'est à la base des jeux vidéos de nerds super moches, mais les nouveaux et les remasters (donc des anciens ressortis mais en version visuellement buvable et même très beau) sont jouables et franchement dans les jeux les plus smooth au niveau du feeling des menus et tout. 
+        C'est des jeux à la forte histoire, faut lire et s'impliquer dans l'histoire des persos leurs relations, etc. 
+        Perso en tant qu'énorme larper et comme +65% des gens, j'ai touché max 3h aux jeux et je profite juste des OSTs qui ne méritent PAS du tout d'être aussi QUALI pour des jeux vidéos. 
+        Je te donne ici les pépites de Persona 3 c'est-à-dire mes préférées. Y'en a aussi qui sont super connues dans les autres (par exemple Persona 5 y'a Last Surprise, Persona 4 y'en a aussi, mais elles font + nerd donc je mets pas #rageux)
+        (crescendo niveau qualité, comme ça t'es + agréablement surprise au fur et à mesure) `,
         // Jour 17 · Fullmetal Alchemist Brotherhood · Trisha’s Lullaby, Uso (嘘)
         17: `FMAB c'est ce chef d'oeuvre, the fucking GOAT et toi même tu en as une dans ta playlist (Lila qui écoute du japonais ? Qui y aurait cru ?), alors peut-être pas une surprise du coup, j'ai mis le meilleur opening suivi de la meilleure OST et je les écoute très très régulièrement, je les chéris comme la prunelle de mes yeux (toi)`,
-        // Jour 18 · (vide)
-        18: ``,
+        // Jour 18 · Vidéoclub · Amour plastique, VHS, Roi, Mai, En nuit, Sometimes
+        18: `Tu les connais aussi, tu les aimes déjà probablement beaucoup ! Et bien moi aussi je les aime bien, ils sont forts, l'instru est crazy, elles restent en tête et c'est pour te préparer pour le torrent de musiques demain qui ne sont pas de ton genre du tout où il te faudra un minimum d'ouverture d'esprit ! Enjoy déjà celle-ci Lilachou 😽`,
         // Jour 19 · Toby Fox : Undertale & Deltarune · Spear of Justice, Snowdin Town, Spider Dance, Hammer of Justice, My Castle Town, A CYBER’S WORLD?
         19: `Undertale et Deltarune sont 2 jeux vidéos qui me portent beaucoup à coeur, dans ces deux jeux je ne pensais pas autant les aimer, j'avais déjà cette indulgence niveau graphisme donc moins pire niveau envie que toi à l'époque, mais j'avais pas la vision du potentiel.
         Il s'avère que ces deux jeux en valent vraiment vraiment la peine et TU y joueras. T'as pas le choix, en réalité. Déjà, ton anglais sera entraîné, tu vas kiffer le lore et les persos, les musiques c'est l'énorme cerise sur le gâteau, le gameplay ma foiiiii peut-être dur à certains moments, à l'inverse facile à d'autres, comme beaucoup de jeux.
@@ -1398,7 +1440,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         22: `Bleach je l'ai regardé très tard, c'est un peu ce genre d'animé comme One Piece qui est considéré comme pilier des animés, ceux que tu regardes depuis petit. Moi je l'ai commencé le 20/03/2025 à minuit 19. Précis, mais juste REEL. J'ai fini de regarder le 30/06/2025 environ. C'est environ 380 épisodes pour 155h environ, c'est environ 1,6h par jour. Une heure et demi où chaque jour je m'envoyais du Bleach dans la gueule en bac 1. Cet animé m'a remonté le moral et m'a rappelé que je pouvais être nostalgique d'un animé sans pour autant que ce soit quelque chose tiré de mon enfance. Bleach a de nombreux openings endings et OST masterclass, je t'en partage donc quelques unes que j'adore particulièrement ! `,
         // Jour 23 · C418 · Wet Hands, Moog City, Subwoofer Lullaby
         23: `C418, Minecraft, c'est la nostalgie, c'est mon enfance, c'est là où j'ai grandi, où j'ai le plus ri, le plus passé du temps avec mon frère, les galères, l'énervement, les joies, l'apprentissage petit à petit mais ensemble du jeu, les séries minecraft sur Youtube qu'on suivait en même temps, nos premiers potes sur internet, nos premières triches, premiers vocaux sur Skype et Teamspeak, c'est une période qui me manque tellement, mais pas vraiment à la fois ; je sais que c'est de la pure nostalgie mais quand même, cette innocence, ce calme j'adorais ça. Même à l'époque ça me rendait nostalgique, ces musiques sont quelque chose qui m'ont façonné, qui m'ont vu grandir c'est juste trop beau. Je les adore au plus haut point, j'en ai mis quelques unes ici, mais en réalité j'aurais pu mettre la moitié de l'album. Y'a même un vinyle de C418 comment il donne trop envie. Bref, un classique que tu connais, mais juste insane à mes yeux`,
-        // Jour 24 · Nujabes · Feather (feat. Cise Starr & Akin), Luv(sic) pt3
+        // Jour 24 · Nujabes · Feather (feat. Cise Starr & Akin), Luv(sic), Luv(sic) pt2, Luv(sic) pt3
         24: `Mon artiste préféré qui mélange mes styles préférés, le rap avec une touche de jazz, le tout fait par un japonais, c'est un amalgame de tout ce que j'aime. Il est trop trop fort, celles-ci sont mes préférées all time. L'instru, la vibe, je pense que c'est bien pour finir ce calendrier. Je voulais pas finir sur quelque chose que tu connaissais (genre 100%, pas comme lui que tu connais ptêtre de nom, de loin, etc)
         J'espère que t'as bien récupéré tous les indices, sinon demande moi de chercher avec toi ! Demain, je te donnerais les outils pour t'y retrouver et enfin déchiffrer ces lettres.`,
       };
@@ -1434,6 +1476,14 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
             { t: "Dramaturgy", a: "Eve", sp: "72uSoNIf7eScfGZFQjNHrR", yt: "CLdeykXCZX4" },
           ],
         },
+        8: {
+          theme: "P'tit moment en full chillance",
+          list: [
+            { t: "Fish in the Pool", a: "Hekuto Pascal", sp: "4Cx1roYpSYOuaQhLV0FyDO" },
+            { t: "Near My Heart", a: "Koshun Nakao", sp: "6nrNGuWz0ZsV5Xaxaazxgm" },
+            { t: "Needs", a: "Verzache", sp: "2lO7sDzhG2LMhSwpn8MwJB" },
+          ],
+        },
         9: {
           list: [{ t: "Aoi, Koi, Daidaiiro no Hi", a: "Mass of the Fermenting Dregs", sp: "5S8jc9sCle880PjbwnEzsY" }],
         },
@@ -1449,11 +1499,51 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           ],
         },
         11: { list: [{ t: "Oh Klahoma", a: "Jack Stauber", sp: "6SZwj6cjc8JQbkrr8cbIUn" }] },
+        13: {
+          theme: "Steve Lacy",
+          list: [
+            { t: "Bad Habit", a: "Steve Lacy", sp: "4k6Uh1HXdhtusDW5y8Gbvy" },
+            { t: "Some", a: "Steve Lacy", sp: "4riDfclV7kPDT9D58FpmHd" },
+          ],
+        },
+        // Jour piège : la page montre « ? » + un faux bouton Spotify → Pédantix (3 pages) → message des 8 mois
+        // (description + les 4 sons). Une fois fini, le site s'en souvient : la page affiche directement les sons.
+        14: {
+          bait: true,
+          theme: "TV Girl", // affiché seulement une fois le Pédantix terminé (avant : « ? »)
+          list: [
+            { t: "Loving Machine", a: "TV Girl", sp: "7JEzAlwHhCD2M1cYE6BeqJ" },
+            { t: "Louise", a: "TV Girl", sp: "263KsGZODTZouh3RFGNaLX" },
+            { t: "Harvey", a: "Her's", sp: "1zFbBrZmJr1Z49HYe84dBg" },
+            { t: "Something About You", a: "Eyedress, Dent May", sp: "3oNQ6NkihVzQkV5qhk2Pbe", why: "ma préférée des 4 en vrai" },
+          ],
+        },
+        16: {
+          theme: "Persona 3",
+          list: [
+            { t: "When The Moon's Reaching Out Stars", a: "Azumi Takahashi", sp: "7pc3hxGf3xLsYXGKitStzP" },
+            { t: "Memories of You", a: "Azumi Takahashi", sp: "3R0XM0PaKh2R7WYF8UJYe0" },
+            { t: "Changing Seasons", a: "Azumi Takahashi", sp: "1PPzHVc3ietfHHU0vPPPDl" },
+            { t: "Color Your Night", a: "Lotus Juice, Azumi Takahashi", sp: "4pjFNyjGaoKgLTnndISP6V" },
+            { t: "Full Moon Full Life", a: "Azumi Takahashi, Lotus Juice", sp: "3Jl2LQmRwbXEF2lO1RTvxn", why: "ma préférée" },
+          ],
+        },
         17: {
           theme: "Fullmetal Alchemist Brotherhood",
           list: [
             { t: "Trisha’s Lullaby", a: "Warsaw Philharmonic Orchestra & Choir", sp: "3Acs78RQqrAQNEuDd4ucOP" },
             { t: "Uso (嘘)", a: "SID", sp: "5hyuqT3PwqSKtH1EUSST20" },
+          ],
+        },
+        18: {
+          theme: "Vidéoclub",
+          list: [
+            { t: "Amour plastique", a: "Vidéoclub", sp: "3vTQ939Tlk6CXYtQgMOFUR" },
+            { t: "VHS", a: "Vidéoclub", sp: "0sdCzUNGQZHL6pE0puBOfN" },
+            { t: "Roi", a: "Vidéoclub", sp: "7LPGJhkRDEW6KopWhD8DbX" },
+            { t: "Mai", a: "Vidéoclub", sp: "2qRMnItMLesizxbPqIwcSm" },
+            { t: "En nuit", a: "Vidéoclub", sp: "2TnfUjv4rwqskSHCj4NY7b" },
+            { t: "Sometimes", a: "Vidéoclub, Mattyeux, Princess Chelsea", sp: "5PigCfYuaTai3cDdVZU4nL" },
           ],
         },
         19: {
@@ -1499,13 +1589,14 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           theme: "Nujabes",
           list: [
             { t: "Feather (feat. Cise Starr & Akin)", a: "Nujabes", sp: "5f4GxONfMbpqRBVVt9ekh9" },
+            { t: "Luv(sic)", a: "Nujabes", sp: "0t60hvgPizno7zXwimDlt2" },
+            { t: "Luv(sic) pt2", a: "Nujabes", sp: "0TQNxWHjajqnWAhvEt2xf6" },
             { t: "Luv(sic) pt3", a: "Nujabes", sp: "09LMmJBZmxK9sVVDIjXbFA" },
           ],
         },
 
         // ---------- Jours à compléter ----------
-        // 8, 12, 13, 15, 16 et 18 : libres (titre, lien Spotify et description à ajouter)
-        14: { bait: true, list: [{ t: TODO, a: "" }] }, // le bouton ouvre le message des 8 mois ; titre + lien Spotify (sp) = le "vrai son"
+        // 12 et 15 : libres (titre, lien Spotify et description à ajouter)
 
         // ---------- Final ----------
         25: { theme: "Joyeux Noël Lila", why: FINAL, list: [] },
@@ -1642,6 +1733,16 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         if (admin) return;
         try {
           localStorage.setItem("avent-resolu", "1");
+        } catch (e) {}
+      };
+      let trollDone = false; // vrai une fois le Pédantix du jour 14 terminé : les sons s’affichent alors directement
+      try {
+        trollDone = localStorage.getItem("avent-troll") === "1";
+      } catch (e) {}
+      const saveTroll = () => {
+        if (admin) return;
+        try {
+          localStorage.setItem("avent-troll", "1");
         } catch (e) {}
       };
       const shown = (n) => (solved ? PLAIN[n] : LETTERS[n]);
@@ -2043,7 +2144,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           (multi ? "<h2><b>" + (i + 1) + "</b>" + esc(t.t) + "</h2>" : "") +
           (multi && t.a ? '<p class="a">' + esc(t.a) + "</p>" : "") +
           (t.why ? '<div class="desc">' + para(t.why) + "</div>" : "") +
-          (get(n).bait
+          (get(n).bait && !trollDone
             ? '<div class="player direct"><a class="btn sp" id="bait" href="#">Écouter sur Spotify</a></div>'
             : media) +
           "</div>"
@@ -2052,7 +2153,8 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
 
       function drawDay(n) {
         const d = get(n),
-          l = d.list || [],
+          bait = !!d.bait && !trollDone, // jour piège pas encore débloqué
+          l = bait ? (d.list || []).slice(0, 1) : d.list || [],
           multi = l.length > 1;
 
         const nav = (m, dir) => {
@@ -2075,11 +2177,11 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         } else {
           h +=
             "<h1>" +
-            esc(d.theme || l[0].t) +
+            (bait ? "?" : esc(d.theme || l[0].t)) +
             "</h1>" +
-            (!multi && l[0] && l[0].a ? '<p class="a">' + esc(l[0].a) + "</p>" : "");
+            (!bait && !multi && l[0] && l[0].a ? '<p class="a">' + esc(l[0].a) + "</p>" : "");
           if (d.img) h += '<img class="cover" src="' + esc(d.img) + '" alt="" onerror="this.remove()">';
-          if (d.why) h += '<div class="desc">' + para(d.why) + "</div>";
+          if (d.why && !bait) h += '<div class="desc">' + para(d.why) + "</div>"; // jour piège : description cachée jusqu’au Pédantix
           h += l.map((t, i) => trackBlock(t, n, i, multi)).join("");
         }
         if (n === 25) {
@@ -2109,7 +2211,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
       document.addEventListener("click", (e) => {
         if (e.target.closest("#bait")) {
           e.preventDefault();
-          celebrate();
+          openGame();
           return;
         }
         const egg = e.target.closest(".egg");
@@ -2153,7 +2255,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
       function drawLib() {
         const all = [];
         for (let n = 1; n <= 24; n++) {
-          if (unlocked(n))
+          if (unlocked(n) && !(get(n).bait && !trollDone))
             (get(n).list || []).forEach((t) => all.push({ n, t: t.t, a: t.a || "Artiste à compléter", u: ytUrl(t) }));
         }
         const link = (x) => '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + "</a>";
@@ -2257,7 +2359,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           hints: [
             "Un animal de la forêt.",
             "Pense au fait que ça a un rapport entre nous deux.",
-            "C’est le surnom gênant que je te donne.",
+            "C’est le surnom de con que je te donne, tu me surnommes avec le mâle de cet animal.",
           ],
           kin: {
             // mot tapé : mots du texte qui s’affichent en jaune
@@ -2278,7 +2380,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           hints: [
             "Encore un animal, mais plutôt de la maison que de la forêt.",
             "Pense au fait que ça a un rapport entre nous deux.",
-            "Je te qualifie de cet animal car tu es mignonne et douce.",
+            "Je te qualifie de cet animal car tu es mignonne et douce, je rajoute souvent 'petit' avant ce mot.",
           ],
           kin: {
             minou: ["chat", "chatte", "chatons"],
@@ -2298,7 +2400,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           src: '<a href="https://fr.wikipedia.org/wiki/Amour" target="_blank" rel="noopener">Wikipédia</a>, CC BY-SA',
           hints: [
             "Ce n’est pas un animal cette fois.",
-            "Pense au fait que ça a un rapport entre nous deux.",
+            "Pense au fait que ça a un rapport direct entre nous deux, c'est un sentiment.",
             "C’est ce que je ressens de plus fort pour toi.",
           ],
           kin: {
@@ -2490,6 +2592,8 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           $("game").scrollTo(0, 0);
           $("gIn").focus({ preventScroll: true });
         } else {
+          trollDone = true;
+          saveTroll();
           $("game").hidden = true;
           celebrate();
         }
@@ -2497,7 +2601,24 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
 
       /* ===== Jour 14 : le message des 8 mois ===== */
       function celebrate() {
-        $("real").href = ytUrl(get(14).list[0]);
+        if (location.hash === "#j14") drawDay(14); // la page se dévoile derrière le message
+        const d = get(14);
+        $("pDesc").innerHTML = para(d.why); // la description cachée dans le troll
+        $("pDesc").hidden = !d.why;
+        $("pTracks").innerHTML = (d.list || [])
+          .map(
+            (t) =>
+              '<div class="pt"><a class="btn sp" href="' +
+              ytUrl(t) +
+              '" target="_blank" rel="noopener">' +
+              esc(t.t) +
+              "</a>" +
+              (t.a ? "<small>" + esc(t.a) + "</small>" : "") +
+              (t.why ? '<small class="pw">' + esc(t.why) + "</small>" : "") +
+              "</div>",
+          )
+          .join("");
+        $("party").scrollTop = 0;
         $("pHeart").innerHTML = heart;
         $("party").hidden = false;
         document.body.classList.add("party"); // la neige passe devant l’écran
