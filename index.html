@@ -485,6 +485,12 @@
         color: #2a1d00;
         font-size: 0.75em;
       }
+      .tnote {
+        margin: 0.2em 0 0.9em;
+        font-size: 0.82rem;
+        color: var(--muted);
+        opacity: 0.85;
+      }
       .trk .a {
         margin: 0.1em 0 0.8em;
       }
@@ -975,6 +981,164 @@
         color: #5aa0d0;
       }
 
+      /* Bouton playlist (jour 12) */
+      .plist {
+        text-align: center;
+        margin: 1.8em 0 0.6em;
+      }
+      .plist p {
+        margin: 0 0 1em;
+        font-style: italic;
+        color: var(--muted);
+      }
+      .btn.pl {
+        background: linear-gradient(135deg, #7dffc4, #12c98a);
+        color: #04281a;
+        font-size: 1.1rem;
+        padding: 0.9em 2.2em;
+        box-shadow: 0 10px 28px -8px #12c98acc;
+        animation: plpulse 2.6s ease-in-out infinite;
+      }
+      @keyframes plpulse {
+        50% {
+          transform: scale(1.04);
+          box-shadow: 0 12px 34px -6px #12c98aff;
+        }
+      }
+
+      /* Jour 25 : le cadenas à molettes */
+      .lock {
+        margin: 1.8em 0 0.4em;
+        text-align: center;
+      }
+      .lock {
+        position: relative;
+      }
+      .lkey {
+        position: absolute;
+        left: 50%;
+        top: 70px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        border: 0;
+        padding: 0;
+        font-size: 16px; /* évite le zoom automatique sur iPhone */
+      }
+      .lcw.act .lc {
+        box-shadow: inset 0 0 0 2px var(--gold), 0 0 14px #f3b94d66;
+      }
+      .lcap {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 0 0 1em;
+      }
+      .lrow {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 22px;
+        margin: 0 0 1.2em;
+      }
+      .lw {
+        display: flex;
+        gap: 4px;
+      }
+      .lcw {
+        position: relative;
+        width: 30px;
+        height: 102px;
+      }
+      .lcw::after {
+        content: "";
+        position: absolute;
+        left: -1px;
+        right: -1px;
+        top: 34px;
+        height: 34px;
+        border-top: 1px solid #f3b94d99;
+        border-bottom: 1px solid #f3b94d99;
+        background: #f3b94d14;
+        pointer-events: none;
+        border-radius: 4px;
+      }
+      .lc {
+        width: 100%;
+        height: 102px;
+        overflow-y: scroll;
+        scroll-snap-type: y mandatory;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+        border-radius: 10px;
+        background: #ffffff0d;
+        box-shadow: inset 0 0 0 1px #ffffff1f;
+        -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
+        mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
+      }
+      .lc::-webkit-scrollbar {
+        display: none;
+      }
+      .lc::before,
+      .lc::after {
+        content: "";
+        display: block;
+        height: 34px;
+      }
+      .lc i {
+        display: block;
+        height: 34px;
+        line-height: 34px;
+        font-style: normal;
+        text-align: center;
+        font-family: var(--display);
+        font-size: 1.1rem;
+        color: var(--muted);
+        scroll-snap-align: center;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .lc i.on {
+        color: var(--gold);
+        font-size: 1.3rem;
+      }
+      .lf {
+        display: flex;
+        align-items: center;
+        height: 102px;
+        font-family: var(--display);
+        font-size: 1.4rem;
+        color: var(--gold);
+      }
+      .lmsg {
+        min-height: 1.4em;
+        margin: 0.8em 0 0;
+        color: var(--muted);
+      }
+      .lrow.shake {
+        animation: lshake 0.4s;
+      }
+      @keyframes lshake {
+        20%,
+        60% {
+          transform: translateX(-6px);
+        }
+        40%,
+        80% {
+          transform: translateX(6px);
+        }
+      }
+      .lock.ok .lrow {
+        gap: 6px 22px;
+      }
+      .lock.ok .lw {
+        font-family: var(--display);
+        font-size: 1.7rem;
+        letter-spacing: 0.05em;
+        color: #7be0a8;
+        text-shadow: 0 0 18px #7be0a866;
+      }
+
       /* Jour 14 : jeu des mots cachés */
       #game {
         position: fixed;
@@ -1351,6 +1515,8 @@
         "Lilaaaa!!!",
         "MON CHAAAAT!!",
       ];
+      // Lien de ta playlist Spotify du jour 12 (le bouton n'apparaît que si le lien est rempli) :
+      const PLAYLIST_J12 = "https://open.spotify.com/playlist/4yTDNRNrfPDPAXlhMY4Vmh";
       const TEASER = [
         // affiché AVANT le 1er décembre (rien ne trahit la surprise)
         "Ton cadeau n’est pas tout à fait prêt à s’ouvrir.",
@@ -1393,18 +1559,18 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         7: `Cet ou cette artiste (idk) a fait 2 openings méga connus mais y’en a un que j’ai trop entendu et l’autre j’aime toujours bien, donc voici 2 que j’kiffe pas mal de lui.
         Le premier je sais pas d'où ça vient (probablement de Spotify Looool) et l'autre c'est l'un des openings connus.`,
         // Jour 8 · Musiques chill · Fish in the Pool, Near My Heart, Needs
-        8: `Aujourd'hui c'est quelques musiques chill par ci par là, journée où je suis pas très inspiré je l'admets, jour bouche trou mais pourquoi pas au final 
-        La première elle m'a déjà rendu calme maintes et maintes fois dans des situations où moi-même j'me dis que si je l'écoutais pas à ce moment là, j'aurais ragé comme un ptit connard mais la vibe me disait de juste chill bro it's not that deep
-        La deuxième c'est un peu la même que la première en vrai, juste tout sympo quoi 🤧
-        La troisième, en vrai elle a un rythme qui est si chill que ça donne pas envie de rager, idk, c'est pas forcément "chill" en soi maaaaais chépa, efficace quoi`,
+        8: `Aujourd'hui le thème c'est musiques chill. La première elle m'a déjà calmé maintes et maintes fois, des situations qui se passent et j'ai ça dans mes oreilles : moi-même je me dis que si elle n'était pas là, je me serais fait mal à taper comme un zigoto, la deuxième c'est à peu près la même histoire.
+        La troisième, en vrai elle a un rythme qui est si chill que ça donne pas envie de rager, idk, c'est pas forcément "chill" en soi maaaaais idk putain arrête de m'harceler j'ai pas de justification.`,
         // Jour 9 · Aoi, Koi, Daidaiiro no Hi
         9: `Bien plus niche que le reste (pas non plus underground inconnu au bataillon), toujours de la musique full jap comme un gros kikou #nounours #freehugs mais j'aime beaucoup le son y'a pas grand chose d'autre à dire babenks 😅🤙🤙`,
         // Jour 10 · Kanye West · Everything I Am, Homecoming, Can’t Tell Me Nothing, I Wonder, Touch the Sky, Bound 2
         10: `Aujourd’hui Lila full Kanye West toutes mes préférées de Graduation et quelques autres que j'aime trop, tout est masterclass, j'aurais pu en mettre quelques unes de plus mais vas-y y'en a déjà pas mal, Kanye West c'est MY GOAT en rap US, du jamais vu (j'ose le dire)`,
         // Jour 11 · Oh Klahoma
         11: `T'en as eu blindé hier, t'as cru être gâtée aujourd'hui ? T'aurais pu ne rien avoir, ingrate ! J'aurais dû t'offrir un pile ou face chaque jour pour une clémentine ou un bout de charbon ! Et toc ! Plus sérieusement, j'aime bien la vibe la musique est efficace et si on est honnête un peu bouche trou comme quelques musiques dans ce calendrier vu que j'aime trop spam les mêmes en boucle quand j'ouvre Spotify`,
-        // Jour 12 · (vide)
-        12: ``,
+        // Jour 12 · Un peu de tout · We Are The People, Changes, Walking On A Dream, Empire State of Mind, Die Hard, Tek It, God's Plan, The World Is Yours, Virtual Insanity
+        12: `Comme on est à la moitié, je me suis dit que j'allais pas non plus mettre qu'une seule musique. 
+        J'ai absolument aucune idée de quoi mettre, alors je me suis dit qu'en mettre quelques unes sans rapport que j'aimais bien et que tu devrais connaître, ça collait avec le fait d'être à la moitié : pas de thème juste straight up musiques.be.Ok.sympa🤧
+        J'te mets pas du japonais pour une fois t'inquiète Lila !`,
         // Jour 13 · Steve Lacy · Bad Habit, Some
         13: `Toujours dans le peu original, méga connu à raison, j'aime beaucoup, efficace et sympa franchement.
         J'mets mes deux préf, pour plein de trucs que j'ai listés dans le calendrier j'mets 2-3 sons mais j'ai assez souvent d'autres juste elles ont pas ce juice en fait, elles méritent pas le calendrier`,
@@ -1414,8 +1580,9 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         Au niveau des musiques, pas original je l'admets, mais TV Girl c'est efficace, je pense que t'aimes bien aussi donc... Puis, les instrus sont trop mémorables aussi...
         Alors, je tiens à te dire que j'ai déjà pensé à comment ma vie serait avec toi en écoutant ces musiques (avant qu'on soit ensemble, donc), je les ai pas spam donc l'affect est pas tant imprégné dans les musiques, mais au moins tu le sais :) ! J'en ai mis 2 bonus que j'aime beaucoup qui viennent pas de TV Girl mais c'est legit same vibe donc BOOM bon anniversaire ma Lila et enjoy!! 
         Je t'aime de tout mon coeur ma Lila chérieeee 😽😽🫶🫶`,
-        // Jour 15 · (vide)
-        15: ``,
+        // Jour 15 · #sad 🤧😿 · Boys Don't Cry, cannot get over you, Human Attire, August 10, Stay Home, Near My Heart, numb, voicemail
+        15: `Tu as eu le très juicy jour 14, tout romantique tout mignon... 
+        Maintenant j'te mets des musiques un peu en mode "mélancolique" / "triste" / parfois quand je pensais à toi, ma vie, etc etc, un peu tah le dépressif parce qu'il fallait bien les mettre et je les aime quand même `,
         // Jour 16 · Persona 3 · When The Moon's Reaching Out Stars, Memories of You, Changing Seasons, Color Your Night, Full Moon Full Life
         16: `Persona c'est à la base des jeux vidéos de nerds super moches, mais les nouveaux et les remasters (donc des anciens ressortis mais en version visuellement buvable et même très beau) sont jouables et franchement dans les jeux les plus smooth au niveau du feeling des menus et tout. 
         C'est des jeux à la forte histoire, faut lire et s'impliquer dans l'histoire des persos leurs relations, etc. 
@@ -1477,7 +1644,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           ],
         },
         8: {
-          theme: "P'tit moment en full chillance",
+          theme: "Musiques chill",
           list: [
             { t: "Fish in the Pool", a: "Hekuto Pascal", sp: "4Cx1roYpSYOuaQhLV0FyDO" },
             { t: "Near My Heart", a: "Koshun Nakao", sp: "6nrNGuWz0ZsV5Xaxaazxgm" },
@@ -1499,6 +1666,21 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           ],
         },
         11: { list: [{ t: "Oh Klahoma", a: "Jack Stauber", sp: "6SZwj6cjc8JQbkrr8cbIUn" }] },
+        12: {
+          theme: "Un peu de tout",
+          plist: { url: PLAYLIST_J12, text: "Je t'ai fait une playlist, parce que 9 musiques c'est quand même fastidieux" },
+          list: [
+            { t: "We Are The People", a: "Empire Of The Sun", sp: "3zEN0ii6s4DHHBpnTp3RP7" },
+            { t: "Changes", a: "Empire Of The Sun", sp: "1eWpwmgJO9ZUINjCttvK4L", why: "Tout le monde écoute walking on a dream ces sales suiveurs alors que celle ci existe" },
+            { t: "Walking On A Dream", a: "Empire Of The Sun", sp: "5r5cp9IpziiIsR6b93vcnQ", why: "Salut je suis tout le monde" },
+            { t: "Empire State of Mind", a: "JAY-Z, Alicia Keys", sp: "2igwFfvr1OAGX9SKDCPBwO" },
+            { t: "Die Hard", a: "Kendrick Lamar, Blxst, Amanda Reifer", sp: "2g6tReTlM2Akp41g0HaeXN" },
+            { t: "Tek It", a: "Cafuné", sp: "4K9fCsfAZmLogvDKKIRgCa" },
+            { t: "God's Plan", a: "Drake", sp: "6DCZcSspjsKoFjzjrWoCdn" },
+            { t: "The World Is Yours", a: "Nas", sp: "7G3lxTsMfSx4yarMkfgnTC" },
+            { t: "Virtual Insanity", a: "Jamiroquai", sp: "2Bxt2qamL6iu0XN0Td484J" },
+          ],
+        },
         13: {
           theme: "Steve Lacy",
           list: [
@@ -1516,6 +1698,19 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
             { t: "Louise", a: "TV Girl", sp: "263KsGZODTZouh3RFGNaLX" },
             { t: "Harvey", a: "Her's", sp: "1zFbBrZmJr1Z49HYe84dBg" },
             { t: "Something About You", a: "Eyedress, Dent May", sp: "3oNQ6NkihVzQkV5qhk2Pbe", why: "ma préférée des 4 en vrai" },
+          ],
+        },
+        15: {
+          theme: "#sad 🤧😿",
+          list: [
+            { t: "Boys Don't Cry", a: "The Cure", sp: "1QFh8OH1e78dGd3VyJZCAC" },
+            { t: "cannot get over you", a: "requiem for you", sp: "3Nchp5FIgnabzgM1BMoOVT" },
+            { t: "Human Attire", a: "Clarion", sp: "3PgcvLwiKyWeyCuUDpqbkk" },
+            { t: "August 10", a: "Julie Doiron", sp: "0yOf4dgkVq8jbB2zxVK8Zj", why: "Celle-ci me rapprochait bien plus de me tirer une balle qu'autre chose" },
+            { t: "Stay Home", a: "American Football", sp: "2EVDo3nsKqtqUwcnIA7FsJ" },
+            { t: "Near My Heart", a: "Koshun Nakao", sp: "6nrNGuWz0ZsV5Xaxaazxgm", note: "(oui cette musique était déjà présente le jour 8, mais j'ai jamais interdit les doublons, ok?)", why: "Relaxante et en même temps m'a peut-être trop rapproché du mindset lâcher-prise" },
+            { t: "numb", a: "my head is empty", sp: "69pHMM7biztKZHCTnxnzFI", why: "j'aime les trucs ambient et tout, j'en ai quelques-uns comme celui-ci, je rentre de l'école fatigué d'interactions sociales, je reçois 4 vocaux de Lila pov silencieux j'écoute des trucs bien slow bien vides comme ça (continue comme ça Lila, je ne suis plus cette personne, n'oublie pas quelle place tu prends dans ma vie aujourd'hui et souris)" },
+            { t: "voicemail", a: "ded reception", sp: "28RR2AgLBnIcuIkNftpVPM" },
           ],
         },
         16: {
@@ -1595,8 +1790,6 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           ],
         },
 
-        // ---------- Jours à compléter ----------
-        // 12 et 15 : libres (titre, lien Spotify et description à ajouter)
 
         // ---------- Final ----------
         25: { theme: "Joyeux Noël Lila", why: FINAL, list: [] },
@@ -1702,9 +1895,9 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         25: "🫶",
       }; // 9, 14 et 19 = espaces
       const caesar = (c) => {
-        // code César +1 : a → b, b → c, … (les accents, la ponctuation et l’emoji ne bougent pas)
+        // code César +8 (comme nos 8 mois) : a → i, b → j, … (les accents, la ponctuation et l’emoji ne bougent pas)
         const b = c.normalize("NFD")[0];
-        return /[a-z]/.test(b) ? String.fromCharCode(((b.charCodeAt(0) - 97 + 1) % 26) + 97) : c;
+        return /[a-z]/.test(b) ? String.fromCharCode(((b.charCodeAt(0) - 97 + 8) % 26) + 97) : c;
       };
       const LETTERS = Object.fromEntries(Object.entries(PLAIN).map(([k, v]) => [k, caesar(v)]));
       const WORDS = [
@@ -1759,20 +1952,201 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
         "Ce message, qui est un message codé, est codé avec une des techniques les plus anciennes et plus célèbres du monde.",
         "Cette technique tient son nom du Romain le plus connu du monde, qui a notamment un nom de salade.",
         "Le chiffre de César fonctionne par décalage des lettres de l’alphabet.",
-        "Décale toutes les lettres de 1 au dessus. ABC devient BCD.",
+        "Décale toutes les lettres du même nombre de crans vers le haut. Si le décalage était de 1, ABC deviendrait BCD.",
+        "Ça a bougé d'autant de mois qu'on est ensemble.",
       ];
+      // message qui s’affiche tout en haut, juste après avoir cliqué sur la grande étoile
+      const CLUE_MSG =
+        "Bon, t'as remarqué que ces lettres sont dans un sens, ordre ou quelque chose qui clochait ! Alors pour te donner la moitié de la réponse, elles sont dans l'ordre, mais ce ne sont pas les bonnes. Comment penses-tu pouvoir chercher correctement la réponse ?";
+
+      /* Le cadenas : une molette par lettre, on fait défiler puis on essaie (comme un cadenas à chiffres) */
+      // texte au-dessus du cadenas
+      const LOCK_MSG =
+        "Tu peux défiler ou alors changer lettre par lettre, ou alors si t'as déjà une idée tu peux juste entrer les lettres via ton clavier comme si c'était un message!";
+      const ALPHA = "abcdefghijklmnopqrstuvwxyz";
+      const ROW = 34; // hauteur d’une lettre dans la molette (même valeur dans le CSS)
+      const base = (c) => c.normalize("NFD")[0]; // é → e
+      const plainWord = (w) =>
+        w
+          .filter((n) => n !== 25)
+          .map((n) => PLAIN[n])
+          .join("");
+      // le « ! » reste collé à « lila » dans le cadenas
+      const LOCK_WORDS = WORDS.slice(0, -1).map((w, i, a) => (i === a.length - 1 ? [...w, 24] : w));
+      const lockHTML = () => {
+        if (solved)
+          return (
+            '<div class="lock ok"><div class="lrow">' +
+            LOCK_WORDS.map((w) => '<div class="lw">' + esc(plainWord(w)) + "</div>").join("") +
+            "</div></div>"
+          );
+        return (
+          '<div class="lock"><p class="lcap">' +
+          esc(LOCK_MSG) +
+          '</p><div class="lrow" id="lrow">' +
+          LOCK_WORDS.map(
+            (w) =>
+              '<div class="lw">' +
+              w
+                .filter((n) => n !== 25)
+                .map((n) =>
+                  /[a-z]/.test(base(PLAIN[n]))
+                    ? '<div class="lcw"><div class="lc" tabindex="0" aria-label="Lettre ' +
+                      n +
+                      '" data-n="' +
+                      n +
+                      '" data-start="' +
+                      ALPHA.indexOf(LETTERS[n]) +
+                      '">' +
+                      [...ALPHA].map((c) => "<i>" + c + "</i>").join("") +
+                      "</div></div>"
+                    : '<span class="lf">' + esc(PLAIN[n]) + "</span>",
+                )
+                .join("") +
+              "</div>",
+          ).join("") +
+          '</div><input class="lkey" id="lkey" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Taper les lettres">' +
+          '<button class="btn" id="lgo">Essayer</button><p class="lmsg" id="lmsg" role="status"></p></div>'
+        );
+      };
+      function initLock() {
+        const cols = [...document.querySelectorAll("#vDay .lc")];
+        if (!cols.length) return;
+        const idx = (c) => Math.max(0, Math.min(25, Math.round(c.scrollTop / ROW)));
+        const mark = (c) => {
+          const o = c.querySelector("i.on");
+          if (o) o.classList.remove("on");
+          c.children[idx(c)].classList.add("on");
+        };
+        const place = () =>
+          cols.forEach((c) => {
+            if (c.dataset.placed && c.clientHeight) return;
+            c.scrollTop = +c.dataset.start * ROW; // on part des lettres codées
+            if (c.clientHeight) c.dataset.placed = "1";
+            mark(c);
+          });
+        requestAnimationFrame(place); // la page peut ne pas encore être affichée
+        setTimeout(place, 150);
+        cols.forEach((c) => {
+          let t;
+          c.addEventListener(
+            "scroll",
+            () => {
+              clearTimeout(t);
+              t = setTimeout(() => mark(c), 60);
+            },
+            { passive: true },
+          );
+          c.addEventListener("click", (e) => {
+            const it = e.target.closest("i");
+            if (!it) return;
+            if (it.classList.contains("on")) {
+              activate(c);
+              return;
+            }
+            c.style.scrollBehavior = "";
+            c.scrollTo({ top: [...c.children].indexOf(it) * ROW, behavior: "smooth" });
+          });
+        });
+        /* Saisie : on touche la lettre du milieu, on tape, ça passe à la molette suivante */
+        const inp = $("lkey");
+        let act = null;
+        const setAct = (c) => {
+          document.querySelectorAll("#vDay .lcw.act").forEach((x) => x.classList.remove("act"));
+          act = c;
+          if (c) c.parentNode.classList.add("act");
+        };
+        const put = (c, ch) => {
+          const k = ALPHA.indexOf(ch);
+          if (k < 0) return false;
+          c.style.scrollBehavior = "auto";
+          c.scrollTop = k * ROW;
+          mark(c);
+          return true;
+        };
+        const move = (d) => {
+          const k = cols.indexOf(act) + d;
+          if (k >= 0 && k < cols.length) setAct(cols[k]);
+        };
+        const typeChars = (txt) => {
+          for (const raw of txt) {
+            const ch = base(raw.toLowerCase());
+            if (/[a-z]/.test(ch) && act) {
+              put(act, ch);
+              move(1);
+            }
+          }
+        };
+        const activate = (c) => {
+          setAct(c);
+          inp.value = "";
+          inp.focus();
+        };
+        inp.addEventListener("input", () => {
+          const v = inp.value;
+          inp.value = "";
+          typeChars(v);
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace") move(-1);
+          else if (e.key === "ArrowLeft") move(-1);
+          else if (e.key === "ArrowRight") move(1);
+          else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            put(act, ALPHA[Math.max(0, Math.min(25, idx(act) + (e.key === "ArrowDown" ? 1 : -1)))]);
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            $("lgo").click();
+          }
+        });
+        inp.addEventListener("blur", () => setAct(null));
+        cols.forEach((c) =>
+          c.addEventListener("keydown", (e) => {
+            // molette atteinte avec Tab : on peut aussi taper directement
+            if (e.key.length === 1 && /[a-zA-Z\u00c0-\u017f]/.test(e.key) && !e.ctrlKey && !e.metaKey) {
+              e.preventDefault();
+              act = c;
+              typeChars(e.key);
+            } else if (e.key === "Enter") $("lgo").click();
+          }),
+        );
+        $("lgo").onclick = () => {
+          const good = cols.every((c) => ALPHA[idx(c)] === base(PLAIN[+c.dataset.n]));
+          if (!good) {
+            $("lmsg").textContent = "Ce n’est pas ça, réessaie.";
+            const r = $("lrow");
+            r.classList.remove("shake");
+            void r.offsetWidth;
+            r.classList.add("shake");
+            return;
+          }
+          if (!solved) {
+            solved = true;
+            saveSolved();
+          } // la ligne du chemin passe en clair
+          const clue = document.querySelector("#vDay .clue");
+          if (clue && !document.querySelector("#vDay .love")) clue.insertAdjacentHTML("beforebegin", LOVE);
+          document.querySelector("#vDay .lock").outerHTML = lockHTML();
+        };
+      }
       const clueHTML = () =>
-        '<div class="clue"><p class="coded">' +
+        '<div class="clue"><div class="desc">' +
+        "<p>" +
+        esc(CLUE_MSG) +
+        "</p></div>" +
+        '<p class="coded">' +
         esc(codedText()) +
         "</p>" +
         HINTS.map(
           (t, i) => '<details class="cx"><summary>Indice ' + (i + 1) + "</summary><p>" + esc(t) + "</p></details>",
         ).join("") +
+        lockHTML() +
         '<h3 class="sol">Solution du 25 décembre 2026</h3>' +
         '<details class="cx" id="sol"><summary>Voir la solution</summary><p>' +
         esc(codedText()) +
         " → Je t’aime très fort Lila ! 🫶</p></details></div>";
       function initClue() {
+        initLock();
         const sol = $("sol");
         if (sol)
           sol.addEventListener("toggle", () => {
@@ -1782,9 +2156,10 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
             }
           }); // la ligne du chemin passe en clair
       }
+      const SPACES = [9, 19]; // les deux espaces du message : une étoile aussi, elle montre « ␣ »
       const eggHTML = (n) => {
         if (n === 14) return '<button class="egg e2" data-n="14" aria-label="Une étoile cachée">✦</button>';
-        if (!LETTERS[n] || n === 25) return "";
+        if ((!LETTERS[n] && !SPACES.includes(n)) || n === 25) return "";
         const got = found.includes(n);
         return (
           '<button class="egg e' +
@@ -1795,7 +2170,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           '" aria-label="Une lettre cachée"' +
           (got ? " disabled" : "") +
           ">" +
-          (got ? shown(n) : "✦") +
+          (got ? (LETTERS[n] ? shown(n) : "␣") : "✦") +
           "</button>"
         );
       };
@@ -2143,6 +2518,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           '">' +
           (multi ? "<h2><b>" + (i + 1) + "</b>" + esc(t.t) + "</h2>" : "") +
           (multi && t.a ? '<p class="a">' + esc(t.a) + "</p>" : "") +
+          (t.note ? '<p class="tnote">' + esc(t.note) + "</p>" : "") +
           (t.why ? '<div class="desc">' + para(t.why) + "</div>" : "") +
           (get(n).bait && !trollDone
             ? '<div class="player direct"><a class="btn sp" id="bait" href="#">Écouter sur Spotify</a></div>'
@@ -2182,6 +2558,13 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
             (!bait && !multi && l[0] && l[0].a ? '<p class="a">' + esc(l[0].a) + "</p>" : "");
           if (d.img) h += '<img class="cover" src="' + esc(d.img) + '" alt="" onerror="this.remove()">';
           if (d.why && !bait) h += '<div class="desc">' + para(d.why) + "</div>"; // jour piège : description cachée jusqu’au Pédantix
+          if (d.plist && d.plist.url)
+            h +=
+              '<div class="plist"><p>' +
+              esc(d.plist.text) +
+              '</p><a class="btn pl" href="' +
+              esc(d.plist.url) +
+              '" target="_blank" rel="noopener">Écouter la playlist</a></div>';
           h += l.map((t, i) => trackBlock(t, n, i, multi)).join("");
         }
         if (n === 25) {
@@ -2235,7 +2618,7 @@ Pour beaucoup de musiques, j'ai cité le contexte etc mais c'est encore + fort q
           saveFound();
           egg.classList.add("found");
           egg.disabled = true;
-          egg.textContent = LETTERS[k];
+          egg.textContent = LETTERS[k] || "␣";
           return;
         }
         const g = e.target.closest(".gift");
